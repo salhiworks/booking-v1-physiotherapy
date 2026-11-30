@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+    font-feature-settings: 'kern';
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-bold tracking-[-0.015em] text-ink;
+    line-height: 1.12;
+  }
+  /* One clear focus style everywhere: never removed without a replacement. */
+  :focus-visible {
+    outline: 3px solid #15803D;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #F2B544;
+  }
+  ::selection {
+    background: #FDF3DC;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply font-display text-[13px] font-bold uppercase tracking-[0.12em] text-primary;
+  }
+  /* A tiny warm-yellow tick before an eyebrow: the accent stays a highlight, never a surface. */
+  .eyebrow-tick::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 4px;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: #F2B544;
+    vertical-align: 0.2em;
+  }
+  /* Session lengths, prices, dates and times line up in tabular numerals (Red Hat Display's zero is plain). */
+  .tnum {
+    font-family: 'Red Hat Display', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 font-display text-[15px] font-bold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-dark;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-white text-ink hover:border-primary hover:text-primary;
+  }
+  .btn-quiet {
+    @apply btn px-3 text-primary hover:bg-primary-tint;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-[#8a1f1f];
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[15px] font-bold text-ink;
+  }
+  .field-hint {
+    @apply mt-1.5 text-[14px] leading-snug text-ink-muted;
+  }
+  .field-error {
+    @apply mt-1.5 text-[14px] font-bold leading-snug text-danger;
+  }
+  .input {
+    @apply block min-h-[44px] w-full rounded-lg border border-[#B5C7C1] bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-primary focus-visible:outline-offset-0;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  .panel {
+    @apply rounded-xl border border-line bg-white;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-[#E2ECE9];
+  }
+}
