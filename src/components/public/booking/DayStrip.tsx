@@ -79,9 +79,9 @@ export function DayStrip({
                     : 'border-line bg-white text-ink hover:border-primary'
               }`}
             >
-              <span className={`text-[13px] ${on ? 'text-white/85' : ''}`}>{wk.format(day)}</span>
+              <span className={`text-[13px] ${on ? 'text-white' : ''}`}>{wk.format(day)}</span>
               <span className="tnum font-display text-[22px] font-bold leading-tight">{day.getDate()}</span>
-              <span className={`text-[12px] ${on ? 'text-white/85' : 'text-ink-muted'}`}>{none ? 'Full' : mo.format(day)}</span>
+              <span className={`text-[12px] ${on ? 'text-white' : 'text-ink-muted'}`}>{none ? 'Full' : mo.format(day)}</span>
             </button>
           )
         })}

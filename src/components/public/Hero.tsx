@@ -93,7 +93,7 @@ export function Hero() {
               width={900}
               height={739}
               fetchPriority="high"
-              className="aspect-[900/739] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-[50%_30%]"
+              className="aspect-[900/739] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-[50%_6%]"
             />
           </picture>
           {status && (
