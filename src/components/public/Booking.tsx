@@ -101,7 +101,7 @@ export function Booking() {
       setStartMin(intent.startMinutes ?? null)
       setStep(intent.startMinutes !== undefined ? 3 : 2)
     } else {
-      setStep(serviceId ? step : 1)
+      setStep(serviceId && step !== 'done' ? step : 1)
     }
     moveFocus.current = true
     // Only react to a new request.
